@@ -1,6 +1,6 @@
 'use strict';
 // Keeps the app working offline. Online, it always asks for the newest version first.
-const CACHE = 'mymoney-2';
+const CACHE = 'mymoney-3';
 const FILES = ['./', 'app.css', 'app.js', 'cat.svg', 'walk.svg', 'manifest.webmanifest',
   'upload-0f8d2c7f1e001cd8.png', 'upload-ac835e70a9635f47.png', 'upload-4110c6ca259745bb.png', 'upload-9181fe05d857bc0c.png'];
 
