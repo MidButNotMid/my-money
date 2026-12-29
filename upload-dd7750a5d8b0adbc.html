@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#F8F3EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="My Money">
+<title>My Money</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="upload-0f8d2c7f1e001cd8.png">
+<link rel="icon" href="upload-ac835e70a9635f47.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<main id="lock" hidden>
+  <img src="cat.svg" alt="" width="132" height="112">
+  <h2 id="lock-title"></h2>
+  <p class="lock-note" id="lock-note"></p>
+  <p class="dots" id="dots" aria-live="polite"></p>
+  <div class="pad" id="pad"></div>
+  <button class="link" id="forgot" type="button">Forgot PIN?</button>
+  <p class="notice install" hidden>
+    <strong>First, add this to your Home Screen.</strong>
+    Tap Share, then “Add to Home Screen”, and set your PIN inside that app. What you type here in the browser doesn’t move over.
+  </p>
+</main>
+
+<main id="home" hidden>
+  <header class="hero">
+    <h1>My Money</h1>
+    <p>Where it all is, at a glance</p>
+  </header>
+
+  <p class="notice install" hidden>
+    <strong>First, add this to your Home Screen.</strong>
+    Tap Share, then “Add to Home Screen”. Type your amounts inside that app, because numbers typed here in the browser don’t move over.
+  </p>
+  <p class="notice warn" id="problem" role="alert" hidden></p>
+
+  <section class="total">
+    <img class="peek" src="cat.svg" alt="" width="132" height="112">
+    <p class="label">Total</p>
+    <button class="eye" type="button" aria-pressed="false"></button>
+    <p class="figure" id="total">₹0</p>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <p class="count" id="count"></p>
+    <div class="growth">
+      <p class="growth-title">Month by month</p>
+      <svg id="line" viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="months"><span id="m-first"></span><span id="m-last"></span></p>
+    </div>
+  </section>
+
+  <ul class="goals" id="goals"></ul>
+  <button class="add-goal" id="goal-add" type="button">+ Add a savings goal</button>
+
+  <ul class="places" id="places"></ul>
+
+  <button class="primary" id="update" type="button">Update an amount</button>
+
+  <footer>
+    <p class="paw">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><ellipse cx="12" cy="16.5" rx="5.5" ry="4.5"/><circle cx="4.5" cy="11" r="2.3"/><circle cx="9" cy="6.5" r="2.3"/><circle cx="15" cy="6.5" r="2.3"/><circle cx="19.5" cy="11" r="2.3"/></svg>
+      Saved only on this phone
+    </p>
+    <button class="secondary" id="backup-save" type="button">Save a backup</button>
+    <p class="hint" id="backup-when"></p>
+    <p class="status" id="backup-status" role="status"></p>
+    <button class="link" id="backup-restore" type="button">Restore from a backup</button>
+    <input id="backup-file" type="file" hidden>
+  </footer>
+</main>
+
+<main id="detail" hidden>
+  <div class="top">
+    <button class="back" id="back" type="button">‹ My Money</button>
+    <button class="eye" type="button" aria-pressed="false"></button>
+  </div>
+  <header class="place-head">
+    <span class="chip" id="d-icon"></span>
+    <div>
+      <h2 id="d-name"></h2>
+      <p id="d-sub"></p>
+    </div>
+  </header>
+  <p class="place-total" id="d-total"></p>
+  <div class="empty" id="d-empty">
+    <img src="cat.svg" alt="" width="120" height="102">
+    <p>Nothing here yet.</p>
+  </div>
+  <ul class="entries" id="d-list"></ul>
+  <button class="primary" id="add" type="button">Add an amount</button>
+</main>
+
+<dialog id="edit">
+  <form id="edit-form" novalidate>
+    <h3 id="edit-title"></h3>
+    <label for="f-name">Name <span>(optional)</span></label>
+    <input id="f-name" maxlength="40" autocomplete="off">
+    <label for="f-amount" id="amount-label">Amount in rupees</label>
+    <div class="money"><span>₹</span><input id="f-amount" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <p class="error" id="edit-error" role="alert" hidden>Type an amount first.</p>
+    <button class="primary" type="submit">Save</button>
+    <div class="row">
+      <button class="link" id="edit-cancel" type="button">Cancel</button>
+      <button class="link danger" id="edit-delete" type="button">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="goal-edit">
+  <form id="goal-form" novalidate>
+    <h3 id="goal-title"></h3>
+    <label for="g-name">What it’s for</label>
+    <input id="g-name" maxlength="40" autocomplete="off">
+    <label for="g-target" id="g-target-label">Target in rupees</label>
+    <div class="money"><span>₹</span><input id="g-target" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <label for="g-saved" id="g-saved-label">Saved so far</label>
+    <div class="money"><span>₹</span><input id="g-saved" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+    <p class="hint">Saved so far is only for this goal. It isn’t added to your total.</p>
+    <p class="error" id="goal-error" role="alert" hidden></p>
+    <button class="primary" type="submit">Save</button>
+    <div class="row">
+      <button class="link" id="goal-cancel" type="button">Cancel</button>
+      <button class="link danger" id="goal-delete" type="button">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pick">
+  <h3>Which one changed?</h3>
+  <ul id="pick-list"></ul>
+  <button class="link" id="pick-cancel" type="button">Cancel</button>
+</dialog>
+
+<dialog id="reset">
+  <h3>Reset the app?</h3>
+  <p>This erases every amount saved on this phone, and the PIN. Then you set a new PIN and restore your backup file.</p>
+  <p class="hint">Without a backup file, the amounts are gone for good.</p>
+  <button class="primary danger-fill" id="reset-yes" type="button">Erase everything</button>
+  <button class="link" id="reset-no" type="button">Keep trying my PIN</button>
+</dialog>
+
+<dialog id="confirm">
+  <h3>Replace your numbers?</h3>
+  <p id="confirm-text"></p>
+  <button class="primary" id="confirm-yes" type="button">Replace</button>
+  <button class="link" id="confirm-no" type="button">Keep what I have</button>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

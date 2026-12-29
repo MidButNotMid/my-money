@@ -1,0 +1,15 @@
+{
+  "name": "My Money",
+  "short_name": "My Money",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F3EE",
+  "theme_color": "#F8F3EE",
+  "icons": [
+    { "src": "upload-ac835e70a9635f47.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "upload-4110c6ca259745bb.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "upload-9181fe05d857bc0c.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
